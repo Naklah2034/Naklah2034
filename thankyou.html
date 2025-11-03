@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شكراً - Thank You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #e8f5e9, #f1f8e9);
+      font-family: "Cairo", "Segoe UI", Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+      direction: rtl;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+      font-size: 1.5em;
+    }
+
+    p {
+      color: #333;
+      font-size: 1em;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #388E3C;
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 1.3em; }
+      p { font-size: 0.95em; }
+      button { font-size: 0.95em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="title">شكراً!</h2>
+    <p id="message">تم تعبئة البيانات بنجاح ✅<br>سنتواصل معك قريباً.</p>
+    <button id="homeBtn" onclick="goHome()"> الصفحة الرئيسية</button>
+  </div>
+
+  <script>
+    // قراءة اللغة المختارة من التخزين المحلي
+    const lang = localStorage.getItem("language") || "ar";
+
+    // النصوص باللغتين
+    const text = {
+      ar: {
+        title: "شكراً!",
+        message: "تم تعبئة البيانات بنجاح ✅<br>سنتواصل معك قريباً.",
+        home: " الصفحة الرئيسية"
+      },
+      en: {
+        title: "Thank You!",
+        message: "Your information has been submitted successfully ✅<br>We will contact you soon.",
+        home: " Home"
+      }
+    };
+
+    // تطبيق اللغة
+    document.documentElement.lang = lang;
+    document.getElementById("title").innerHTML = text[lang].title;
+    document.getElementById("message").innerHTML = text[lang].message;
+    document.getElementById("homeBtn").innerHTML = text[lang].home;
+
+    // دالة العودة للرئيسية
+    function goHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
